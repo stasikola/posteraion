@@ -1,3 +1,146 @@
 * {
   box-sizing: border-box;
 }
+body {
+  position: relative;
+  background-color: rgb(3, 5, 47);
+}
+.Elev {
+}
+.door {
+  position: fixed;
+  width: 23.438vw;
+  height: 52vw;
+  top: 50%; /* Ставим верхний край в центр */
+  transform: translateY(-50%);
+  left: calc((100% - 23vw) / 2);
+  z-index: -1;
+  display: flex;
+}
+.door > img {
+  position: relative;
+  justify-content: space-between;
+  height: 100%;
+}
+.openElev {
+  z-index: 0;
+  position: relative;
+}
+.sec1 {
+  position: relative;
+  width: 100vw;
+  height: 4.688vw;
+  background-image: url(../images/back.svg);
+  /* background-size: cover; */
+  z-index: 2;
+}
+.sec2 {
+  position: relative;
+  width: 100vw;
+  height: 80vw;
+  background-image: url(../images/ELEV.svg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  z-index: 2;
+}
+.button {
+  position: relative;
+  top: 38.2vw;
+  left: 72.3vw;
+  height: 1.2vw;
+  width: 1.2vw;
+  border-radius: 100%;
+  background-color: aqua;
+}
+.sec3 {
+  position: relative;
+  width: 100vw;
+  height: 66.641vw;
+  background-image: url(../images/image\ 159.svg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  z-index: -2;
+}
+.sec4 {
+  position: relative;
+  width: 100vw;
+  height: 66.641vw;
+  background-image: url(../images/image\ 160.svg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  z-index: -2;
+}
+.sec5 {
+  position: relative;
+  width: 100vw;
+  height: 66.641vw;
+  background-image: url(../images/image\ 162.svg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  z-index: -2;
+}
+.sec6 {
+  position: relative;
+  width: 100vw;
+  height: 66.641vw;
+  background-image: url(../images/image\ 169.svg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  z-index: -2;
+}
+.sec7 {
+  position: relative;
+  width: 100vw;
+  height: 66.641vw;
+  background-image: url(../images/image\ 170.svg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  z-index: -2;
+}
+.sec8 {
+  position: relative;
+  width: 100vw;
+  height: 66.641vw;
+  background-image: url(../images/image\ 171.svg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  z-index: -2;
+}
+.sec9 {
+  position: relative;
+  width: 100vw;
+  height: 80vw;
+  background-image: url(../images/ELEV.svg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  z-index: 2;
+}
+.sec10 {
+  position: relative;
+  width: 100vw;
+  height: 66.641vw;
+  background-image: url(../images/image\ \(4\).jpg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  z-index: 2;
+  overflow: hidden;
+}
+.shelf {
+  height: 1.406vw;
+  width: 33.281vw;
+  background: radial-gradient(circle at center, #ceb88a, #b7a077, #d9c9a0);
+  border: solid 0.391vw black;
+}
+.shelf_1 {
+  position: relative;
+  top: 45%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+.left,
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 12vw;
+}

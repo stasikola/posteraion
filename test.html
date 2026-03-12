@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="author" content="Кузнецов Д.И. ИБ04" />
+    <title>Задача 2.4</title>
+    <style>
+      table {
+        border-collapse: collapse;
+        border: 2px solid black;
+      }
+
+      th,
+      td {
+        border: 1px dashed gray;
+        padding: 10px 20px;
+      }
+
+      /* Убираем внешние границы */
+      thead tr:first-child th {
+        border-top: none;
+      }
+
+      tbody tr:last-child td,
+      tbody tr:last-child th {
+        border-bottom: none;
+      }
+
+      th:first-child,
+      td:first-child {
+        border-left: none;
+      }
+
+      th:last-child,
+      td:last-child {
+        border-right: none;
+      }
+
+      /* Выравнивание для демо */
+      td {
+        height: 50px;
+        vertical-align: middle; /* По умолчанию */
+      }
+
+      tbody tr:first-child td {
+        vertical-align: top; /* Верхний ряд */
+      }
+
+      tbody tr:last-child td {
+        vertical-align: bottom; /* Нижний ряд */
+      }
+    </style>
+  </head>
+  <body>
+    <table>
+      <thead>
+        <tr>
+          <th>vertical&#47;text-align</th>
+          <th>left</th>
+          <th>center</th>
+          <th>right</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>top</th>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <th>middle</th>
+          <td>4</td>
+          <td>5</td>
+          <td>6</td>
+        </tr>
+        <tr>
+          <th>bottom</th>
+          <td>7</td>
+          <td>8</td>
+          <td>9</td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>
