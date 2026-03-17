@@ -1,21 +1,33 @@
 * {
   box-sizing: border-box;
 }
+html {
+  scroll-behavior: smooth;
+}
 body {
   position: relative;
   background-color: rgb(3, 5, 47);
 }
+.scroll-door {
+  position: relative;
+}
 .Elev {
 }
 .door {
-  position: fixed;
+  --door-offset: 2.7vw;
+  position: absolute;
   width: 23.438vw;
   height: 52vw;
-  top: 50%; /* Ставим верхний край в центр */
-  transform: translateY(-50%);
+  top: 0;
+  transform: translateY(calc(-50% + var(--door-offset)));
   left: calc((100% - 23vw) / 2);
   z-index: -1;
   display: flex;
+}
+.door.is-fixed {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
 }
 .door > img {
   position: relative;
@@ -41,6 +53,7 @@ body {
   background-image: url(../images/ELEV.svg);
   background-repeat: no-repeat;
   background-size: contain;
+  background-position: center top;
   z-index: 2;
 }
 .button {
@@ -113,6 +126,7 @@ body {
   background-image: url(../images/ELEV.svg);
   background-repeat: no-repeat;
   background-size: contain;
+  background-position: center bottom;
   z-index: 2;
 }
 .sec10 {
@@ -125,6 +139,31 @@ body {
   z-index: 2;
   overflow: hidden;
 }
+.sec10.dimmed {
+  position: relative;
+}
+
+.sec10.dimmed::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 5;
+  pointer-events: none;
+}
+.sec10.dimmed .basket,
+.sec10.dimmed .basketFront,
+.sec10.dimmed .camera,
+.sec10.dimmed .FotoCamera,
+.sec10.dimmed .eye,
+.sec10.dimmed .caseta {
+  filter: brightness(0.4);
+  transition: filter 0.3s ease;
+}
+
 .shelf {
   height: 1.406vw;
   width: 33.281vw;
@@ -143,4 +182,118 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12vw;
+}
+.camera {
+  cursor: pointer;
+  position: relative;
+  width: 12.578vw;
+  height: 12.578vw;
+  top: -12vw;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-drag: element;
+  transition: none;
+}
+.camera.in-basket {
+  cursor: default;
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3)); /* Легкая тень */
+}
+
+.camera:active {
+  cursor: grabbing;
+}
+.gif {
+  position: absolute;
+  /* top: 50%; */
+  margin-left: 15%;
+  width: 70%;
+  height: auto;
+
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+  pointer-events: none;
+  z-index: 20;
+}
+.gif.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.basket {
+  background-image: url(../images/IMG_8078.PNG);
+  background-size: contain;
+  position: absolute;
+  width: 51.172vw;
+  height: 24.766vw;
+  bottom: 0;
+  left: 25%;
+}
+.basketFront {
+  position: absolute;
+  width: 51.172vw;
+  height: 24.766vw;
+  z-index: 15;
+}
+/*  */
+.FotoCamera {
+  cursor: pointer;
+  position: relative;
+  width: 14vw;
+  height: 14vw;
+  top: -13vw;
+  left: 15vw;
+}
+.foto {
+  position: absolute;
+  top: 15%;
+  margin-left: 15%;
+  width: 70%;
+  height: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.foto.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.FotoCamera.in-basket {
+  cursor: default;
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3));
+}
+.eye {
+  cursor: pointer;
+  position: relative;
+  width: 10vw;
+  height: 10vw;
+  top: -9vw;
+  left: 15vw;
+}
+.caseta {
+  cursor: pointer;
+  position: relative;
+  width: 10vw;
+  height: auto;
+  top: -6vw;
+  left: 5vw;
+}
+/*  */
+.caseta.in-basket {
+  cursor: default;
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3));
+}
+
+.eye.in-basket {
+  cursor: default;
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3));
 }
